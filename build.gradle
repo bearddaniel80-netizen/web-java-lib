@@ -11,7 +11,7 @@ ext {
     minioVersion = '8.5.17'
 }
 
-group = 'aql'
+group = 'example'
 version = '0.0.1'
 
 java {
@@ -33,10 +33,6 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
-// build.gradle
-tasks.named('bootJar') {
-    archiveFileName = 'aql.jar'
-}
 
 tasks.named('test') {
     useJUnitPlatform()
@@ -50,7 +46,10 @@ tasks.named('jacocoTestReport') {
         html.required = true
     }
 }
-
+javadoc {
+    options.addStringOption('Xdoclint:none', '-quiet')   // don't fail on sloppy comments
+    options.encoding = 'UTF-8'
+}
 sonar {
     properties {
         property 'sonar.projectKey', 'web-template'
