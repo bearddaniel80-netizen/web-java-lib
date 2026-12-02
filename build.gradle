@@ -9,6 +9,7 @@ plugins {
 ext {
     lombokVersion = '1.18.34'
     minioVersion = '8.5.17'
+    seleniumVersion = '4.27.0' // Spring Boot manages the Selenium version; align it with your Grid image tag
 }
 
 group = 'example'
@@ -31,11 +32,16 @@ dependencies {
     compileOnly "org.projectlombok:lombok:${lombokVersion}"
     annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.seleniumhq.selenium:selenium-java'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.named('test') {
     useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        showStandardStreams = true
+    }
     finalizedBy tasks.named('jacocoTestReport')
 }
 
